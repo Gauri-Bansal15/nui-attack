@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+checkpoints/
+
+# Datasets
+data/
+datasets/
+
+# Experiment results and logs
+results/
+logs/
+mlruns/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# macOS and IDE
+.DS_Store
+.vscode/
+.idea/
