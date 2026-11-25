@@ -90,15 +90,89 @@ Outputs go to `results/<dataset>_<model>/`: `metrics.csv`, `per_class.csv`, `acc
 `tsne_*.png`. Datasets download automatically into `data/`. Use `--img-size` / `--epochs` /
 `--batch-size` to fit your hardware (e.g. `--img-size 64` for a quick CPU run).
 
-## Results
-
-Fill in after running the experiments (accuracy under attack, `strength = 0.6`):
-
-| Dataset | Model | Clean | Mask 1 | … | Mask 12 |
-|---|---|---|---|---|---|
-| CIFAR-10 | MobileNetV3-small | | | | |
-| … | | | | | |
-
 ## License
 
 MIT – see [LICENSE](LICENSE).
+
+---
+
+## Experimental Results
+
+### Experimental Setup
+
+| Parameter | Configuration |
+|---|---|
+| Dataset | CIFAR-10 |
+| Models | MobileNetV3, ResNet-50 |
+| Training epochs | 5 |
+| Evaluation strength | 0.6 |
+| Evaluation conditions | Clean + 12 NUI masks |
+| GPU | NVIDIA Tesla T4 |
+| Framework | PyTorch |
+
+### 1. Training Performance
+
+The following table reports the clean test accuracy recorded during the experiments.
+
+| Epoch | MobileNetV3 | ResNet-50 |
+|---|---:|---:|
+| 1 | 91.74% | 95.59% |
+| 2 | 93.43% | 95.37% |
+| 3 | 93.64% | 96.15% |
+| 4 | 94.00% | 95.79% |
+| 5 | 94.44% | 96.01% |
+
+### 2. MobileNetV3: NUI Evaluation
+
+| Condition | Accuracy | F1 Score |
+|---|---:|---:|
+| Clean | 94.44% | 94.45% |
+| Mask 1 | 78.15% | 79.06% |
+| Mask 2 | 86.25% | 86.46% |
+| Mask 3 | 85.34% | 85.67% |
+| Mask 4 | 86.91% | 87.20% |
+| Mask 5 | 64.54% | 64.96% |
+| Mask 6 | 74.14% | 74.13% |
+| Mask 7 | 91.28% | 91.39% |
+| Mask 8 | 84.64% | 84.75% |
+| Mask 9 | 93.87% | 93.89% |
+| Mask 10 | 77.36% | 78.36% |
+| Mask 11 | 85.93% | 86.37% |
+| Mask 12 | 82.00% | 82.73% |
+
+**Observation:** Mask 5 produced the lowest accuracy (64.54%), a decrease of 29.90 percentage points compared with clean accuracy.
+
+### 3. ResNet-50: NUI Evaluation
+
+| Condition | Accuracy | F1 Score |
+|---|---:|---:|
+| Clean | 96.01% | 96.02% |
+| Mask 1 | 84.45% | 84.93% |
+| Mask 2 | 91.15% | 91.24% |
+| Mask 3 | 89.18% | 89.39% |
+| Mask 4 | 91.28% | 91.43% |
+| Mask 5 | 72.50% | 73.82% |
+
+**Observation:** Mask 5 produced an accuracy of 72.50%, a decrease of 23.51 percentage points compared with clean accuracy.
+
+**Evaluation status:** ResNet-50 evaluation is partial. Results for Masks 6–12 have not yet been obtained and are not included.
+
+### 4. Key Findings
+
+- ResNet-50 achieved 96.01% clean accuracy, compared with 94.44% for MobileNetV3.
+- Both models experienced a substantial accuracy reduction under Mask 5.
+- MobileNetV3's lowest recorded accuracy was 64.54%.
+- ResNet-50's lowest accuracy among the evaluated masks was 72.50%.
+- A complete comparison requires the remaining ResNet-50 mask evaluations.
+
+### 5. Current Research Status
+
+| Task | Status |
+|---|---|
+| CIFAR-10 MobileNetV3 training | Completed |
+| CIFAR-10 MobileNetV3 evaluation | Completed |
+| CIFAR-10 ResNet-50 training | Completed |
+| CIFAR-10 ResNet-50 evaluation | Partially completed |
+| VGG experiments | Pending |
+| InceptionV3 experiments | Pending |
+| Additional dataset experiments | Pending |
